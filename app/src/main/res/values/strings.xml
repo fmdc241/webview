@@ -1,3 +1,7 @@
 <resources>
+<<<<<<< HEAD
     <string name="app_name">DeLaCruz Engineering</string>
+=======
+    <string name="app_name">My Application</string>
+>>>>>>> 04b40f3bb50791234a1689519b8d3b40173b1285
 </resources>

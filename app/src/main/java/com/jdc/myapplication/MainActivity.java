@@ -36,9 +36,12 @@ public class MainActivity extends AppCompatActivity {
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW); // Allow mixed content if needed
 
+<<<<<<< HEAD
         // Set custom user agent to identify WebView in website
         String defaultUA = settings.getUserAgentString();
         settings.setUserAgentString(defaultUA + " DelaCruz");
+=======
+>>>>>>> 04b40f3bb50791234a1689519b8d3b40173b1285
         CookieManager cookieManager = CookieManager.getInstance();
         cookieManager.setAcceptCookie(true);
         cookieManager.setAcceptThirdPartyCookies(main, true);
@@ -58,4 +61,8 @@ public class MainActivity extends AppCompatActivity {
 
         main.loadUrl("https://dclms.onrender.com/");
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 04b40f3bb50791234a1689519b8d3b40173b1285
