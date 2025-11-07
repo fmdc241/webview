@@ -1,0 +1,31 @@
+R_DEF: Internal format may change without notice
+local
+anim fade_in
+anim logo_animation
+color black
+color purple_200
+color purple_500
+color purple_700
+color teal_200
+color teal_700
+color white
+drawable applogo_background
+drawable delacruz_logo
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+drawable splash_bg
+id loadingOverlay
+id main
+id splash_logo
+layout activity_main
+layout activity_splash
+mipmap applogo
+mipmap applogo_background
+mipmap applogo_foreground
+mipmap applogo_round
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+style Theme.MyApplication
+xml backup_rules
+xml data_extraction_rules
