@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.jdc.myapplication.app-mergeDebugResources-35:/values-v17/values-v17.xml",
+            "outputFile": "com.jdc.myapplication.app-mergeDebugResources-2:/values-v17/values-v17.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\jobert\\.gradle\\caches\\8.11.1\\transforms\\857a9a6b52c9eeda6cd3464bddadc08a\\transformed\\appcompat-1.7.0\\res\\values-v17\\values-v17.xml",
+                    "source": "D:\\.gradle\\caches\\8.9\\transforms\\d18fb0d1c4395736b76020094940cdda\\transformed\\appcompat-1.7.0\\res\\values-v17\\values-v17.xml",
                     "from": {
                         "startLines": "2,5,9,12,15,18,22,25,29,33,37,40,43,46,50,53,57",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.jdc.myapplication.app-mergeDebugResources-35:/values-v23/values-v23.xml",
+            "outputFile": "com.jdc.myapplication.app-mergeDebugResources-2:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\jobert\\.gradle\\caches\\8.11.1\\transforms\\225b6ad275d5caecf9518f4fcf6a6ca6\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
+                    "source": "D:\\.gradle\\caches\\8.9\\transforms\\de1ddce191c56d1b203a452572d15d42\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\jobert\\.gradle\\caches\\8.11.1\\transforms\\e6f8e0c71d36565d9ba51a46700a63c5\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
+                    "source": "D:\\.gradle\\caches\\8.9\\transforms\\27b37111efd2998b02d4340934875a4a\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,5,9,13,16,19,22,25,28,32",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",
@@ -42,7 +42,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\jobert\\.gradle\\caches\\8.11.1\\transforms\\857a9a6b52c9eeda6cd3464bddadc08a\\transformed\\appcompat-1.7.0\\res\\values-v23\\values-v23.xml",
+                    "source": "D:\\.gradle\\caches\\8.9\\transforms\\d18fb0d1c4395736b76020094940cdda\\transformed\\appcompat-1.7.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",

@@ -16,14 +16,22 @@ import android.os.Environment;
 import android.os.Message;
 import android.util.Base64;
 import android.util.Log;
-import android.view.View;
 import android.view.WindowManager;
+import android.view.View;
 import android.webkit.*;
-import android.widget.FrameLayout;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -48,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
 
     private FrameLayout loadingOverlay;
     private WebView main;
+    private View errorView;
     private View mCustomView;
     private FrameLayout mFullscreenContainer;
     private WebChromeClient.CustomViewCallback mCustomViewCallback;
@@ -106,6 +115,7 @@ public class MainActivity extends AppCompatActivity {
         );
 
         setupWebView();
+        setupErrorView();
 
         // Configure Google Sign-In
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
@@ -121,28 +131,56 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupWebView() {
-        main.getSettings().setJavaScriptEnabled(true);
-        main.getSettings().setDomStorageEnabled(true);
-        main.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        main.getSettings().setSupportMultipleWindows(true);
-        main.getSettings().setJavaScriptCanOpenWindowsAutomatically(true);
-        main.getSettings().setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-        main.getSettings().setAllowFileAccess(true);
-        main.getSettings().setAllowContentAccess(true);
-        main.getSettings().setAllowUniversalAccessFromFileURLs(true);
-        main.getSettings().setAllowFileAccessFromFileURLs(true);
+        WebSettings settings = main.getSettings();
+
+        // Core settings
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setAllowUniversalAccessFromFileURLs(true);
+        settings.setAllowFileAccessFromFileURLs(true);
+
+        // ===== PERFORMANCE OPTIMIZATIONS FOR FASTER STARTUP =====
+
+        // Enable aggressive caching - loads from cache first, network second
+        settings.setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+
+        // Enable database and app cache for offline/faster loading
+        settings.setDatabaseEnabled(true);
+
+        // Set render priority to high for faster page rendering
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            settings.setRenderPriority(WebSettings.RenderPriority.HIGH);
+        }
+
+        // Enable hardware acceleration for smoother rendering
+        main.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+
+        // Reduce initial layout passes
+        settings.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
+
+        // Preload in background for faster interaction
+        settings.setLoadsImagesAutomatically(true);
+        settings.setBlockNetworkImage(false);
+
+        // ===== END PERFORMANCE OPTIMIZATIONS =====
 
         // Enable zoom controls
-        main.getSettings().setSupportZoom(true);
-        main.getSettings().setBuiltInZoomControls(true);
-        main.getSettings().setDisplayZoomControls(false);
+        settings.setSupportZoom(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
 
         // Disable wide viewport and overview mode to ensure mobile view
-        main.getSettings().setUseWideViewPort(false);
-        main.getSettings().setLoadWithOverviewMode(false);
+        settings.setUseWideViewPort(false);
+        settings.setLoadWithOverviewMode(false);
 
         // Enable geolocation
-        main.getSettings().setGeolocationEnabled(true);
+        settings.setGeolocationEnabled(true);
 
         // Enable form data and autofill (for password saving/autofill)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
@@ -168,6 +206,86 @@ public class MainActivity extends AppCompatActivity {
         setupWebChromeClient();
     }
 
+    private void setupErrorView() {
+        // Main Container
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setGravity(Gravity.CENTER);
+        layout.setBackgroundColor(Color.parseColor("#f8fafc")); // Light Slate background
+        layout.setClickable(true);
+        layout.setPadding(60, 60, 60, 60);
+
+        // Title
+        TextView title = new TextView(this);
+        title.setText("Connection Failed");
+        title.setGravity(Gravity.CENTER);
+        title.setTextSize(24);
+        title.setTextColor(Color.parseColor("#1f2937")); // Dark Gray
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setPadding(0, 0, 0, 16);
+
+        // Subtitle
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Please check your internet connection\nand try again.");
+        subtitle.setGravity(Gravity.CENTER);
+        subtitle.setTextSize(16);
+        subtitle.setTextColor(Color.parseColor("#64748b")); // Slate 500
+        subtitle.setPadding(0, 0, 0, 48);
+
+        // Button
+        Button retryBtn = new Button(this);
+        retryBtn.setText("Try Again");
+        retryBtn.setTextColor(Color.BLACK); // Per CSS design
+        retryBtn.setTextSize(15);
+        retryBtn.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        retryBtn.setPadding(50, 20, 50, 20); // Horizontal padding
+
+        // Create Gold Gradient Background for Button
+        GradientDrawable btnBackground = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[] { Color.parseColor("#C9A55C"), Color.parseColor("#E2C17C") });
+        btnBackground.setCornerRadius(20f); // Rounded corners
+        retryBtn.setBackground(btnBackground);
+
+        // Add shadow effect (elevation)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            retryBtn.setElevation(8f);
+        }
+
+        retryBtn.setOnClickListener(v -> retryLoading());
+
+        // Add views to layout
+        layout.addView(title);
+        layout.addView(subtitle);
+        layout.addView(retryBtn);
+
+        errorView = layout;
+
+        addContentView(errorView, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+        errorView.setVisibility(View.GONE);
+    }
+
+    private void retryLoading() {
+        if (errorView != null) errorView.setVisibility(View.GONE);
+        if (loadingOverlay != null) loadingOverlay.setVisibility(View.VISIBLE);
+        if (main != null) {
+            main.setVisibility(View.VISIBLE);
+            main.setAlpha(0f);
+            main.reload();
+        }
+    }
+
+    private void showErrorView() {
+        if (errorView != null) {
+            errorView.setVisibility(View.VISIBLE);
+            if (main != null) main.setVisibility(View.GONE);
+            // Hide loading overlay if it's showing (e.g. if error happened during load)
+            if (loadingOverlay != null) loadingOverlay.setVisibility(View.GONE);
+        }
+    }
+
     // Google Sign-In methods
     private void signInWithGoogle(String mode) {
         googleMode = mode;
@@ -185,7 +303,7 @@ public class MainActivity extends AppCompatActivity {
                 String json = "{\"idToken\":\"" + idToken + "\",\"mode\":\"" + googleMode + "\",\"serverAuthCode\":\"" + serverAuthCode + "\"}";
                 RequestBody body = RequestBody.create(json, JSON);
                 Request request = new Request.Builder()
-                        .url("https://dclms.onrender.com/api/auth/google/native")
+                        .url("https://api.jdcelearn.com/api/auth/google/native")
                         .post(body)
                         .build();
                 Response response = client.newCall(request).execute();
@@ -358,7 +476,7 @@ public class MainActivity extends AppCompatActivity {
             request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             request.setVisibleInDownloadsUi(true);
             request.setTitle(fileName);
-            request.setDescription("Downloading PDF from De La Cruz LMS");
+            request.setDescription("Downloading PDF from JDCELearn");
 
             // Allow download on metered networks
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
@@ -827,6 +945,30 @@ public class MainActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                showErrorView();
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    showErrorView();
+                }
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+                if (request.isForMainFrame()) {
+                    // Check for 404, 500 etc if strict, but maybe just let it show?
+                    // Usually users prefer seeing the site's 404.
+                    // But if it's a connection refused or timeout, onReceivedError catches it.
+                    // We will only block true network errors via onReceivedError.
+                    // Uncomment below if you want to block HTTP errors too:
+                    // showErrorView();
+                }
+            }
+
+            @Override
             public void onPageCommitVisible(WebView view, String url) {
                 // Show the WebView and hide the loading overlay as soon as DOM is ready
                 loadingOverlay.setVisibility(View.GONE);
@@ -990,7 +1132,7 @@ public class MainActivity extends AppCompatActivity {
                         return true;
                     }
                     if (url.contains("video-viewer.html")) {
-                        String token = CookieManager.getInstance().getCookie("https://dclms.onrender.com/");
+                        String token = CookieManager.getInstance().getCookie("https://api.jdcelearn.com/");
                         if (token != null && !token.isEmpty()) {
                             Uri uri = Uri.parse(url);
                             Uri.Builder builder = uri.buildUpon();
